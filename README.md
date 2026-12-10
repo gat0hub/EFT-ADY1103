@@ -115,7 +115,8 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
    ```promql
    histogram_quantile(0.95, sum by (le, servicio) (rate(http_request_duration_seconds_bucket[2m])))
    ```
-   > **📌 [PONER AQUÍ FOTO 11a]:** Captura en Prometheus (`Graph`) ejecutando la consulta de latencia p95 por plataforma durante la falla.
+   > **📌 <img width="1880" height="829" alt="image" src="https://github.com/user-attachments/assets/dcf90c8b-e50a-4dec-bc36-204c0e90ed9e" />
+** Captura en Prometheus (`Graph`) ejecutando la consulta de latencia p95 por plataforma durante la falla.
    >
    > `![PromQL Latencia p95](evidencias/10a_promql_latencia.png)`
 
@@ -123,7 +124,8 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
    ```promql
    histogram_quantile(0.95, sum by (le) (rate(dependencia_request_duration_seconds_bucket{destino="gateway-externo"}[2m])))
    ```
-   > **📌 [PONER AQUÍ FOTO 11b]:** Captura en Prometheus (`Graph`) ejecutando la consulta de latencia del proveedor externo de pagos.
+   > **📌 <img width="1889" height="711" alt="image" src="https://github.com/user-attachments/assets/518f521b-a088-449f-996a-9cc33c096b1a" />
+** Captura en Prometheus (`Graph`) ejecutando la consulta de latencia del proveedor externo de pagos.
    >
    > `![PromQL Gateway Externo](evidencias/10b_promql_gateway.png)`
 
@@ -134,7 +136,8 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
    ```promql
    100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100)
    ```
-   > **📌 [PONER AQUÍ FOTO 11c]:** Captura en Prometheus (`Graph`) ejecutando la consulta de disponibilidad técnica (o uso de CPU EC2).
+   > **📌 <img width="1884" height="713" alt="image" src="https://github.com/user-attachments/assets/1f3a28e8-fa05-46a6-b78e-1d05b925de09" />
+** Captura en Prometheus (`Graph`) ejecutando la consulta de disponibilidad técnica (o uso de CPU EC2).
    >
    > `![PromQL Disponibilidad](evidencias/10c_promql_disponibilidad.png)`
 
