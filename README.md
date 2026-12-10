@@ -133,9 +133,6 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
    ```promql
    100 * (1 - (sum(rate(http_requests_total{status_code=~"5.."}[2m])) / clamp_min(sum(rate(http_requests_total[2m])), 0.001)))
    ```
-   ```promql
-   100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100)
-   ```
    > **📌 <img width="1884" height="713" alt="image" src="https://github.com/user-attachments/assets/1f3a28e8-fa05-46a6-b78e-1d05b925de09" />
 ** Captura en Prometheus (`Graph`) ejecutando la consulta de disponibilidad técnica (o uso de CPU EC2).
    >
@@ -168,23 +165,28 @@ La trazabilidad completa de la falla silenciosa en AWS sigue este pipeline verif
 4. **Notificación Automática:** Dispara el tópico **Amazon SNS** (`andysmotors-alertas-criticas`), enviando el correo de alerta inmediato al equipo de soporte.
 5. **Dashboard Unificado (`AndysMotors-Incidente-Unificado`):** Centraliza en CloudWatch las métricas personalizadas de Agenda y CRM, errores de aplicación, CPU de EC2 y la consulta Logs Insights de eventos `warn`/`error`.
 
-> **📌 [PONER AQUÍ FOTO 6]:** Captura de AWS CloudWatch Logs (`/andysmotors/plataformas`, stream `agenda-...`) mostrando el JSON con `"mensaje": "agendamiento descartado sin persistir"`.
+> **📌 <img width="1663" height="172" alt="image" src="https://github.com/user-attachments/assets/9b654ebd-01d6-4926-83bb-bee422bcf6f6" />
+** Captura de AWS CloudWatch Logs (`/andysmotors/plataformas`, stream `agenda-...`) mostrando el JSON con `"mensaje": "agendamiento descartado sin persistir"`.
 >
 > `![CloudWatch Logs Agenda](evidencias/05_cw_logs_agenda.png)`
 
-> **📌 [PONER AQUÍ FOTO 7]:** Captura de la pestaña **Metric filters** del Log Group mostrando `AndysMotors-AgendamientosDescartados`.
+> **📌 <img width="509" height="564" alt="image" src="https://github.com/user-attachments/assets/a3dcb92a-0b5f-4943-9683-4df29a24cbdb" />
+** Captura de la pestaña **Metric filters** del Log Group mostrando `AndysMotors-AgendamientosDescartados`.
 >
 > `![CloudWatch Metric Filter](evidencias/06_cw_metric_filter.png)`
 
-> **📌 [PONER AQUÍ FOTO 8]:** Captura de la alarma `AndysMotors-CRITICO-Agendamientos-Descartados` en estado **In alarm** cruzando el umbral `>= 1`.
+> **📌 <img width="1657" height="806" alt="image" src="https://github.com/user-attachments/assets/1edfb575-ae5a-42ce-9034-8b6ce0f0e73f" />
+** Captura de la alarma `AndysMotors-CRITICO-Agendamientos-Descartados` en estado **In alarm** cruzando el umbral `>= 1`.
 >
 > `![CloudWatch Alarma Disparada](evidencias/07_cw_alarma_disparada.png)`
 
-> **📌 [PONER AQUÍ FOTO 9]:** Captura del **correo electrónico recibido desde Amazon SNS** mostrando asunto, detalle de la alarma y hora de llegada.
+> **📌 <img width="1497" height="315" alt="image" src="https://github.com/user-attachments/assets/9b030938-6fa2-4537-afe6-0a05ae18f8fe" />
+** Captura del **correo electrónico recibido desde Amazon SNS** mostrando asunto, detalle de la alarma y hora de llegada.
 >
 > `![Notificación SNS Correo](evidencias/08_sns_correo_recibido.png)`
 
-> **📌 [PONER AQUÍ FOTO 14]:** Captura del **Dashboard Unificado en AWS CloudWatch** (`AndysMotors-Incidente-Unificado`) con sus 4 widgets mostrando los datos del incidente.
+> **📌 <img width="1912" height="569" alt="image" src="https://github.com/user-attachments/assets/cfac03d2-f04b-40cf-9405-d51c98ab25c2" />
+** Captura del **Dashboard Unificado en AWS CloudWatch** (`AndysMotors-Incidente-Unificado`) con sus 4 widgets mostrando los datos del incidente.
 >
 > `![Dashboard Unificado CloudWatch](evidencias/13_cw_dashboard_unificado.png)`
 
@@ -205,11 +207,13 @@ Todos los recursos desplegados en AWS (instancia EC2, Security Group, Log Group,
 | `Responsable` | `Brandon Figueroa` | Trazabilidad del ingeniero propietario del recurso. |
 | `Gestionado` | `Terraform` | Identifica recursos bajo gobierno de IaC. |
 
-> **📌 [PONER AQUÍ FOTO 2]:** Captura de la pestaña **Tags** de la instancia EC2 `andysmotors-eft-server` en AWS.
+> **📌 <img width="668" height="413" alt="image" src="https://github.com/user-attachments/assets/f033f14e-4d5b-41b8-a307-d71492ceec0d" />
+** Captura de la pestaña **Tags** de la instancia EC2 `andysmotors-eft-server` en AWS.
 >
 > `![Tags FinOps EC2](evidencias/02_aws_tags_ec2.png)`
 
-> **📌 [PONER AQUÍ FOTO 3]:** Captura de AWS CloudWatch Log Group `/andysmotors/plataformas` mostrando la **retención de 14 días** y sus **Tags**.
+> **📌 <img width="999" height="818" alt="image" src="https://github.com/user-attachments/assets/c5e116ae-482a-496c-a922-f4db164f2fba" />
+** Captura de AWS CloudWatch Log Group `/andysmotors/plataformas` mostrando la **retención de 14 días** y sus **Tags**.
 >
 > `![Retención y Tags Log Group](evidencias/03_aws_loggroup_tags.png)`
 
@@ -259,29 +263,36 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
 
 #### Evidencias Visuales de los 3 Dashboards en Grafana
 
-> **📌 [PONER AQUÍ FOTO 4 (opcional si la sacaste)]:** Estado inicial saludable (verde) antes del incidente.
+> **📌 <img width="1588" height="638" alt="image" src="https://github.com/user-attachments/assets/8bbae03b-b16b-43e4-a608-f997a46fd8a5" />
+<img width="1589" height="638" alt="image" src="https://github.com/user-attachments/assets/8263316c-b2c4-4487-883c-ee5693ee4672" />
+<img width="1611" height="592" alt="image" src="https://github.com/user-attachments/assets/0341bbce-dbaa-4646-8deb-3cda1740c677" />
+** Estado inicial saludable (verde) antes del incidente.
 >
 > `![Estado Inicial Normal](evidencias/00_grafana_estado_normal.png)`
 
 1. **Dashboard 01 – Infraestructura y Performance (Técnico – AC-1):**
    * Muestra cómo la latencia p95 por plataforma y la latencia del proveedor externo cruzan el umbral rojo (> 3 s) durante `db_lenta` y `gateway_lento`, mientras la CPU del host EC2 permanece baja.
-   > **📌 [PONER AQUÍ FOTO 10]:** Captura del Dashboard **01 - Infraestructura** durante la falla (`db_lenta` y `gateway_lento`).
+   > **📌 <img width="1606" height="643" alt="image" src="https://github.com/user-attachments/assets/9a9f92b4-eb65-49da-893c-429abca7bfa5" />
+** Captura del Dashboard **01 - Infraestructura** durante la falla (`db_lenta` y `gateway_lento`).
    >
    > `![Dashboard Infraestructura en Falla](evidencias/09_grafana_infra_falla.png)`
 
 2. **Dashboard 02 – Operaciones y Negocio (Ejecutivo – AC-2):**
-   * Revela las fallas silenciosas invisibles para la infraestructura: separación inmediata de *Agendamientos Solicitados vs. Confirmados*, *Oportunidades CRM Creadas vs. Vinculadas* y disparo de la *Tasa de Pagos Rechazados* sobre el 10%.
-   > **📌 [PONER AQUÍ FOTO 5]:** Captura del Dashboard **02 - Negocio** detectando `agenda_silenciosa` (éxito cae a rojo).
+   * Revela las fallas silenciosas invisibles para la infraestructura: separación inmediata de *Agendamientos Solicitados vs. Confirmados*, *Oportunidades CRM Creadas vs. Vinculadas* y disparo de la *Tasa de Pagos Rechazados*.
+   > **📌 <img width="1603" height="653" alt="image" src="https://github.com/user-attachments/assets/75c11934-e17d-40fb-a610-b6363eb1895b" />
+** Captura del Dashboard **02 - Negocio** detectando `agenda_silenciosa` (éxito cae a rojo).
    >
    > `![Dashboard Negocio Agenda](evidencias/04_grafana_negocio_agenda.png)`
    >
-   > **📌 [PONER AQUÍ FOTO 12]:** Captura del Dashboard **02 - Negocio** en el pico de fallas (`crm_huerfano` y `gateway_rechazos`).
+   > **📌 <img width="1604" height="647" alt="image" src="https://github.com/user-attachments/assets/7150d936-034b-4551-bc2a-184ab43e68e0" />
+** Captura del Dashboard **02 - Negocio** en el pico de fallas (`crm_huerfano` y `gateway_rechazos`).
    >
    > `![Dashboard Negocio Completo](evidencias/11_grafana_negocio_completo.png)`
 
 3. **Dashboard 03 – Costos y Pérdidas en Tiempo Real (FinOps – AC-3):**
-   * Valoriza automáticamente cada pérdida en CLP usando los parámetros de la sección 4.2 del Post-Mortem (CLP 279.720 por agendamiento, CLP 186.480 por oportunidad CRM y CLP 1.132.200 $\times$ 22% de abandono sobre el exceso de 4% en pagos) y lo contrasta contra el costo mensual de observabilidad (~CLP 40.156 – 45.000).
-   > **📌 [PONER AQUÍ FOTO 13]:** Captura del Dashboard **03 - Costos y Pérdidas** durante el pico máximo de fallas mostrando las pérdidas en CLP.
+   * Valoriza automáticamente cada pérdida en CLP usando los parámetros de la sección 4.2 del Post-Mortem y lo contrasta contra el costo mensual de observabilidad.
+   > **📌 <img width="1603" height="571" alt="image" src="https://github.com/user-attachments/assets/69ae63aa-2a0d-4ecc-ba01-21248d9c3f5a" />
+** Captura del Dashboard **03 - Costos y Pérdidas** durante el pico máximo de fallas mostrando las pérdidas en CLP.
    >
    > `![Dashboard Costos y Pérdidas](evidencias/12_grafana_costos_perdidas.png)`
 
