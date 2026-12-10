@@ -297,13 +297,15 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
    > `![Dashboard Costos y Pérdidas](evidencias/12_grafana_costos_perdidas.png)`
 
 4. **Vista de Ciclo Completo (Antes -> Durante -> Recuperación):**
-   > **📌 <img width="1596" height="658" alt="image" src="https://github.com/user-attachments/assets/896e510d-7b49-49b1-bcce-64c8aec3f3be" />
+   > **📌 
 :** Capturas finales de los 3 dashboards al cierre de la simulación (`Last 1 hour`) mostrando inicio normal, pico de incidente y recuperación a verde.
-   >
+   > <img width="1596" height="658" alt="image" src="https://github.com/user-attachments/assets/896e510d-7b49-49b1-bcce-64c8aec3f3be" />
    > `![Resumen Ciclo Completo Infraestructura](evidencias/14_grafana_resumen_infra.png)`
+   > 
    > <img width="1597" height="637" alt="image" src="https://github.com/user-attachments/assets/e7619d10-12bd-4c04-b5c7-dc798d1655db" />
 
    > `![Resumen Ciclo Completo Negocio](evidencias/15_grafana_resumen_negocio.png)`
+   > 
    > <img width="1603" height="558" alt="image" src="https://github.com/user-attachments/assets/066e97d1-2dbc-4cd1-b585-7cc9a0b093de" />
 
    > `![Resumen Ciclo Completo Costos](evidencias/16_grafana_resumen_costos.png)`
