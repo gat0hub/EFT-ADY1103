@@ -1,0 +1,62 @@
+# ==============================================================================
+# Stack de Observabilidad Open Source - EFT ADY1103 Andys Motors
+# Levanta Prometheus, node_exporter y Grafana con dashboards pre-cargados.
+# Se utiliza network_mode: host para consultar directamente los puertos locales
+# expuestos por los contenedores de Andys Motors sin acoplar redes Docker.
+# ==============================================================================
+
+services:
+  # 1. Exporter de metricas del servidor EC2 (CPU, RAM, disco, red)
+  node_exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: andys-node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      # Monta el sistema de archivos raiz del host en modo solo lectura
+      - '--path.rootfs=/host'
+    volumes:
+      - '/:/host:ro,rslave'
+
+  # 2. Motor de series temporales Prometheus
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: andys-prometheus
+    restart: unless-stopped
+    network_mode: host
+    command:
+      # Ruta al archivo de configuracion comentado
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      # Directorio de almacenamiento persistente de series temporales
+      - '--storage.tsdb.path=/prometheus'
+      # Politica de rotacion de datos (FinOps / disco): retiene 15 dias
+      - '--storage.tsdb.retention.time=15d'
+      # Limite maximo de espacio en disco para proteger la instancia t3.medium
+      - '--storage.tsdb.retention.size=5GB'
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+  # 3. Plataforma de visualizacion Grafana con aprovisionamiento automatico
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: andys-grafana
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      # Credenciales iniciales de laboratorio (cambiar en produccion real)
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      # Zona horaria de Chile continental para alinear graficos con la bitacora
+      - TZ=America/Santiago
+    volumes:
+      - grafana_data:/var/lib/grafana
+      # Carga automatica del origen de datos Prometheus y los 3 dashboards
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus_data:
+  grafana_data:

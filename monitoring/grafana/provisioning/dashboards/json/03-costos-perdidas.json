@@ -1,0 +1,247 @@
+{
+  "uid": "andys-costos",
+  "title": "03 - Andys Motors: Costos y Pérdidas en Tiempo Real (FinOps)",
+  "description": "Dashboard gerencial AC-3: Valorización en CLP de pérdidas según parámetros sección 4.2 del Post-Mortem vs costo mensual de observabilidad.",
+  "timezone": "America/Santiago",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Pérdida por Agendamientos No Guardados (Ventana visible)",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "expr": "clamp_min(sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range])), 0) * 279720",
+          "legendFormat": "CLP Agenda",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyCLP",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 500000
+              },
+              {
+                "color": "red",
+                "value": 2000000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Pérdida por Oportunidades CRM Huérfanas (Ventana visible)",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "expr": "clamp_min(sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range])), 0) * 186480",
+          "legendFormat": "CLP CRM",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyCLP",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 500000
+              },
+              {
+                "color": "red",
+                "value": 1500000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Pérdida por Pagos Fallidos en Exceso (>4%) (Ventana visible)",
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "expr": "clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - (0.04 * sum(increase(pagos_total[$__range]))), 0) * 0.22 * 1132200",
+          "legendFormat": "CLP Pagos",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyCLP",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 500000
+              },
+              {
+                "color": "red",
+                "value": 2000000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Evolución de Pérdida Estimada cada 5 min (CLP) vs Costo Mensual Observabilidad (~CLP 45.000)",
+      "gridPos": {
+        "h": 9,
+        "w": 16,
+        "x": 0,
+        "y": 6
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "expr": "(clamp_min(sum(increase(agendamientos_solicitados_total[5m])) - sum(increase(agendamientos_confirmados_total[5m])), 0) * 279720) + (clamp_min(sum(increase(oportunidades_creadas_total[5m])) - sum(increase(oportunidades_vinculadas_total[5m])), 0) * 186480) + (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[5m])) - (0.04 * sum(increase(pagos_total[5m]))), 0) * 0.22 * 1132200)",
+          "legendFormat": "Pérdida Total Estimada (CLP / 5 min)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyCLP",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 500000
+              },
+              {
+                "color": "red",
+                "value": 1500000
+              }
+            ]
+          },
+          "custom": {
+            "thresholdsStyle": {
+              "mode": "line"
+            },
+            "fillOpacity": 20
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "Referencia FinOps: Costo Mensual Observabilidad vs Pérdida Acumulada",
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 6
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus-andys"
+      },
+      "targets": [
+        {
+          "expr": "vector(45000)",
+          "legendFormat": "Costo Mensual Observabilidad AWS (CLP)",
+          "refId": "A"
+        },
+        {
+          "expr": "(clamp_min(sum(increase(agendamientos_solicitados_total[$__range])) - sum(increase(agendamientos_confirmados_total[$__range])), 0) * 279720) + (clamp_min(sum(increase(oportunidades_creadas_total[$__range])) - sum(increase(oportunidades_vinculadas_total[$__range])), 0) * 186480) + (clamp_min(sum(increase(pagos_total{resultado!=\"aprobado\"}[$__range])) - (0.04 * sum(increase(pagos_total[$__range]))), 0) * 0.22 * 1132200)",
+          "legendFormat": "Pérdida Acumulada en Simulación (CLP)",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyCLP",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 100000
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "agent": {
+    "metrics_collection_interval": 60,
+    "run_as_user": "root"
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/andysmotors/web.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "web-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/andysmotors/stock.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "stock-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/andysmotors/agenda.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "agenda-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/andysmotors/crm.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "crm-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/andysmotors/pagos.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "pagos-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "file_path": "/var/log/andysmotors/gateway.log",
+            "log_group_name": "/andysmotors/plataformas",
+            "log_stream_name": "gateway-{instance_id}",
+            "timestamp_format": "%Y-%m-%dT%H:%M:%S"
+          }
+        ]
+      }
+    }
+  }
+}

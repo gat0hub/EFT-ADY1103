@@ -1,0 +1,93 @@
+# ==============================================================================
+# Configuracion de Prometheus - Caso Andys Motors (EFT ADY1103)
+# Arquitectura: Instancia unica EC2 (t3.medium) con network_mode: host
+# ==============================================================================
+
+global:
+  # Frecuencia con la que Prometheus consulta /metrics en cada target.
+  # 15 segundos permite capturar picos y caidas en la simulacion acelerada (x6/x12)
+  # sin sobrecargar la CPU ni el disco de la instancia t3.medium.
+  scrape_interval: 15s
+
+  # Frecuencia de evaluacion de reglas internas de Prometheus.
+  evaluation_interval: 15s
+
+  # Tiempo maximo de espera por respuesta de un target antes de marcarlo DOWN.
+  scrape_timeout: 10s
+
+scrape_configs:
+  # ----------------------------------------------------------------------------
+  # JOB 1: Autodeteccion de Prometheus (salud del propio servidor de metricas)
+  # ----------------------------------------------------------------------------
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          capa: 'observabilidad'
+          servicio: 'prometheus'
+
+  # ----------------------------------------------------------------------------
+  # JOB 2: Infraestructura del Host EC2 (node_exporter)
+  # Extrae CPU, memoria RAM, disco, carga y red del sistema operativo.
+  # ----------------------------------------------------------------------------
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          capa: 'infraestructura'
+          servicio: 'ec2-host'
+
+  # ----------------------------------------------------------------------------
+  # JOB 3: Balanceador de carga HAProxy (Borde)
+  # Muestra disponibilidad de backends y codigos HTTP vistos desde el borde.
+  # ----------------------------------------------------------------------------
+  - job_name: 'haproxy'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['localhost:8404']
+        labels:
+          capa: 'borde'
+          servicio: 'haproxy'
+
+  # ----------------------------------------------------------------------------
+  # JOB 4: Plataformas de Negocio de Andys Motors (Metricas RED + Negocio)
+  # Cada microservicio expone sus metricas en formato Prometheus en /metrics.
+  # ----------------------------------------------------------------------------
+  - job_name: 'andysmotors_plataformas'
+    metrics_path: '/metrics'
+    static_configs:
+      # Sitio web publico: peticiones, latencia y visitas que el sitio cree agendadas
+      - targets: ['localhost:8081']
+        labels:
+          capa: 'aplicacion'
+          plataforma: 'web'
+
+      # Plataforma de Stock: consultas de inventario y vehiculos disponibles
+      - targets: ['localhost:8082']
+        labels:
+          capa: 'aplicacion'
+          plataforma: 'stock'
+
+      # Plataforma de Agenda (CRITICO AC-2): agendamientos solicitados vs confirmados en BD
+      - targets: ['localhost:8083']
+        labels:
+          capa: 'aplicacion'
+          plataforma: 'agenda'
+
+      # Plataforma CRM (CRITICO AC-2): oportunidades creadas vs vinculadas a cliente
+      - targets: ['localhost:8084']
+        labels:
+          capa: 'aplicacion'
+          plataforma: 'crm'
+
+      # Plataforma de Pagos (CRITICO AC-2): pagos aprobados/rechazados/error y latencia externa
+      - targets: ['localhost:8085']
+        labels:
+          capa: 'aplicacion'
+          plataforma: 'pagos'
+
+      # Proveedor externo de pagos (simulado): autorizaciones por resultado
+      - targets: ['localhost:8086']
+        labels:
+          capa: 'externo'
+          plataforma: 'gateway'

@@ -1,0 +1,94 @@
+#!/bin/bash
+# ==============================================================================
+# Script User Data - Despliegue automatico completo en Ubuntu 22.04 LTS
+# Instala Docker, levanta Andys Motors, Prometheus, Grafana (con 3 dashboards)
+# y configura Amazon CloudWatch Agent para centralizar los logs.
+# ==============================================================================
+set -euxo pipefail
+exec > >(tee /var/log/user-data.log | logger -t user-data -s 2>/dev/console) 2>&1
+
+export DEBIAN_FRONTEND=noninteractive
+
+# 1. Instalar dependencias base y Docker
+apt-get update -y
+apt-get install -y ca-certificates curl gnupg lsb-release git python3
+
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+chmod a+r /etc/apt/keyrings/docker.gpg
+
+echo   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" |   tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+apt-get update -y
+apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+usermod -aG docker ubuntu
+
+# 2. Preparar directorio de logs de las plataformas
+mkdir -p /var/log/andysmotors
+chmod 777 /var/log/andysmotors
+
+# 3. Clonar el repositorio oficial del caso Andys Motors y levantar la demo
+su - ubuntu -c "git clone https://github.com/asanchezo-duoc/ADY1103-Activities.git /home/ubuntu/ADY1103-Activities"
+cd /home/ubuntu/ADY1103-Activities/Casos/AndysMotors/demo
+
+if [ -f .env.example ]; then
+  cp .env.example .env
+  sed -i 's/^ANDYS_ADMIN_TOKEN=.*/ANDYS_ADMIN_TOKEN=${andys_admin_token}/' .env || echo "ANDYS_ADMIN_TOKEN=${andys_admin_token}" >> .env
+else
+  echo "ANDYS_ADMIN_TOKEN=${andys_admin_token}" > .env
+fi
+
+docker build -t andys-motors:local ./app
+docker compose --profile todo up -d
+
+# 4. Crear estructura del Stack de Monitoreo (Prometheus + node_exporter + Grafana)
+MON_DIR="/home/ubuntu/monitoring"
+mkdir -p "$MON_DIR/prometheus"
+mkdir -p "$MON_DIR/grafana/provisioning/datasources"
+mkdir -p "$MON_DIR/grafana/provisioning/dashboards/json"
+
+cat <<'EOF' > "$MON_DIR/prometheus/prometheus.yml"
+${prometheus_yml}
+EOF
+
+cat <<'EOF' > "$MON_DIR/docker-compose.yml"
+${monitoring_compose}
+EOF
+
+cat <<'EOF' > "$MON_DIR/grafana/provisioning/datasources/prometheus.yml"
+${ds_prometheus_yml}
+EOF
+
+cat <<'EOF' > "$MON_DIR/grafana/provisioning/dashboards/dashboards.yml"
+${dash_provider_yml}
+EOF
+
+cat <<'EOF' > "$MON_DIR/grafana/provisioning/dashboards/json/01-infraestructura.json"
+${dash_infra_json}
+EOF
+
+cat <<'EOF' > "$MON_DIR/grafana/provisioning/dashboards/json/02-negocio.json"
+${dash_negocio_json}
+EOF
+
+cat <<'EOF' > "$MON_DIR/grafana/provisioning/dashboards/json/03-costos-perdidas.json"
+${dash_costos_json}
+EOF
+
+chown -R ubuntu:ubuntu "$MON_DIR"
+cd "$MON_DIR"
+docker compose up -d
+
+# 5. Instalar y configurar Amazon CloudWatch Agent para centralizar /var/log/andysmotors/
+curl -fsSL https://amazoncloudwatch-agent.s3.amazonaws.com/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb -o /tmp/amazon-cloudwatch-agent.deb
+dpkg -i -E /tmp/amazon-cloudwatch-agent.deb
+rm -f /tmp/amazon-cloudwatch-agent.deb
+
+mkdir -p /opt/aws/amazon-cloudwatch-agent/etc
+cat <<'EOF' > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+${cw_agent_config}
+EOF
+
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl   -a fetch-config   -m ec2   -s   -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+echo "=== DESPLIEGUE COMPLETADO EXITOSAMENTE ==="

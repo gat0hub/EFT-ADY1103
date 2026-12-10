@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'AndysMotors-EFT'
+    orgId: 1
+    folder: 'Andys Motors EFT'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json
