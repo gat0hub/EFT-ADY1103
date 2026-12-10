@@ -102,7 +102,8 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
 * Configuración comentada línea por línea: [`monitoring/prometheus/prometheus.yml`](./monitoring/prometheus/prometheus.yml) y [`monitoring/docker-compose.yml`](./monitoring/docker-compose.yml).
 * Detalle completo de consultas: [`promql/consultas_promql.md`](./promql/consultas_promql.md).
 
-> **📌 [PONER AQUÍ FOTO 1]:** Captura de Prometheus (`Status > Targets`) mostrando todos los targets (`prometheus`, `node_exporter`, `haproxy` y `andysmotors_plataformas` 6/6) en estado **UP**.
+> **📌 <img width="1479" height="874" alt="image" src="https://github.com/user-attachments/assets/b262c394-b0ae-4c53-847e-aed9817e0eb1" />
+:** Captura de Prometheus (`Status > Targets`) mostrando todos los targets (`prometheus`, `node_exporter`, `haproxy` y `andysmotors_plataformas` 6/6) en estado **UP**.
 >
 > `![Targets Prometheus UP](evidencias/01_prometheus_targets.png)`
 
