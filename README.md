@@ -129,7 +129,7 @@ La recolección centralizada se configuró con un `scrape_interval` de **15 segu
    >
    > `![PromQL Gateway Externo](evidencias/10b_promql_gateway.png)`
 
-3. **Disponibilidad técnica global (respuestas no-5xx) y contraste con CPU del host:**
+3. **Disponibilidad técnica global (respuestas no-5xx):**
    ```promql
    100 * (1 - (sum(rate(http_requests_total{status_code=~"5.."}[2m])) / clamp_min(sum(rate(http_requests_total[2m])), 0.001)))
    ```
