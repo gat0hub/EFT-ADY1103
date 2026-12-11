@@ -9,6 +9,7 @@
   2. *"Edita la infra como código incluyendo instancia EC2 `t3.medium`, Prometheus, `node_exporter`, Grafana, CloudWatch, filtros métricos, alarma SNS y etiquetado global."*
   3. *"Asistencia en la verificación operativa en EC2, prueba dirigida de disparo de alerta SNS, análisis de la bitácora CSV real (`bitacora_incidente.csv`)"*
   4. *"Ayudar corregir el README de incongruencias basadas en las capturas tomadas."*
+  5. *"Crear una guía para hacer el paso paso de la implementacion"*
 
 ---
 
