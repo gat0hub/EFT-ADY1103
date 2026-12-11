@@ -311,7 +311,7 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
    > <img width="1603" height="558" alt="image" src="https://github.com/user-attachments/assets/066e97d1-2dbc-4cd1-b585-7cc9a0b093de" />
 
    > `![Resumen Ciclo Completo Costos](evidencias/16_grafana_resumen_costos.png)`
-   > *"Los montos en el gráfico de Grafana son más altos que los del Post-Mortem porque la simulación acelerada (`--velocidad 12`) inyecta tráfico sintético mucho más intenso por minuto; no obstante, las fórmulas usan exactamente las valorizaciones unitarias de Gerencia Comercial y toda nuestra evaluación FinOps (**CLP 481.878 al año** contra **CLP 154,8 millones** perdidos) está respaldada con las cifras reales del Post-Mortem."*[cite: 1]
+   > *"Los montos en el gráfico de Grafana son más altos que los del Post-Mortem porque la simulación acelerada (`--velocidad 12`) inyecta tráfico sintético mucho más intenso por minuto; no obstante, las fórmulas usan exactamente las valorizaciones unitarias de Gerencia Comercial y toda nuestra evaluación FinOps (**CLP 481.878 al año** contra **CLP 154,8 millones** perdidos) está respaldada con las cifras reales del Post-Mortem."*
 
 ---
 
