@@ -232,6 +232,8 @@ Utilizando el tipo de cambio de referencia de la sección 4.2 del Post-Mortem (*
 | Amazon SNS (notificaciones vía email) | USD 0,00 | USD 0,00 | CLP 0 |
 | **Total Plataforma de Observabilidad** | **USD 42,27** *(CLP 40.156)* | **USD 507,24** | **CLP 481.878** |
 
+> **Nota:** En el Dashboard 03 de Grafana se muestra un valor referencial redondeado de **CLP 45.000/mes** como margen conservador frente a fluctuaciones del tipo de cambio y volumen de ingesta de logs, mientras que el cálculo exacto On-Demand corresponde a **CLP 40.156/mes** (USD 42,27 a 1 USD = CLP 950) y **CLP 481.878/año**.
+> 
 **Justificación económica para Gerencia:**
 * **Pérdida directa del incidente INC-2026-1114:** **CLP 154.843.440** ($\approx$ USD 162.993) en una sola tarde.
 * **Relación costo-beneficio:** Operar toda la arquitectura de observabilidad durante **un año completo (CLP 481.878)** equivale apenas al **0,31%** de las pérdidas sufridas en ese único incidente.
@@ -293,7 +295,7 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
    > `![Dashboard Negocio Completo](evidencias/11_grafana_negocio_completo.png)`
 
 3. **Dashboard 03 – Costos y Pérdidas en Tiempo Real (FinOps – AC-3):**
-   * Valoriza automáticamente cada pérdida en CLP usando los parámetros de la sección 4.2 del Post-Mortem y lo contrasta contra el costo mensual de observabilidad.
+   * Valoriza automáticamente cada pérdida en CLP usando los parámetros de la sección 4.2 del Post-Mortem y lo contrasta contra el costo mensual de observabilidad (~CLP 45.000 de referencia redondeada en el panel; CLP 40.156 exactos según la tabla FinOps de la sección 4.5).
    > **📌 <img width="1603" height="571" alt="image" src="https://github.com/user-attachments/assets/69ae63aa-2a0d-4ecc-ba01-21248d9c3f5a" />
 ** Captura del Dashboard **03 - Costos y Pérdidas** durante el pico máximo de fallas mostrando las pérdidas en CLP.
    >
