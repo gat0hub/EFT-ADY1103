@@ -183,7 +183,7 @@ La trazabilidad completa de la falla silenciosa en AWS sigue este pipeline verif
 > **📌 <img width="1502" height="736" alt="image" src="https://github.com/user-attachments/assets/3341880e-246e-4b3a-b0a9-1a5148a92fdf" />
 
 ** Captura del **correo electrónico recibido desde Amazon SNS** mostrando asunto, detalle de la alarma y hora de llegada.
->
+> **Nota metodológica sobre la diferencia horaria entre la Alarma y el Correo SNS:** El tiempo oficial de detección (**MTTD de 59 segundos**) se determinó durante la simulación principal del incidente a partir del historial de AWS CloudWatch: `agenda_silenciosa` se activó a las `02:55:06 UTC`, el primer evento descartado se registró en Logs a las `02:55:39 UTC` y la alarma transitó de `OK` a `In alarm` ejecutando la acción de SNS a las `02:56:05 UTC`. Dado que en ese instante la suscripción del correo en Amazon SNS aún estaba pendiente de confirmación, posteriormente se confirmó la suscripción (estado `Confirmed`) y se realizó la prueba dirigida descrita en el paso 5 de la sección 4.1, generando la notificación real `OK -> ALARM` recibida a las `03:50:05 UTC` (`00:50` hora de Chile) tras detectarse 4 agendamientos descartados en 1 minuto.
 > `![Notificación SNS Correo](evidencias/08_sns_correo_recibido.png)`
 
 > **📌 <img width="1912" height="569" alt="image" src="https://github.com/user-attachments/assets/cfac03d2-f04b-40cf-9405-d51c98ab25c2" />
