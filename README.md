@@ -180,7 +180,8 @@ La trazabilidad completa de la falla silenciosa en AWS sigue este pipeline verif
 >
 > `![CloudWatch Alarma Disparada](evidencias/07_cw_alarma_disparada.png)`
 
-> **📌 <img width="1497" height="315" alt="image" src="https://github.com/user-attachments/assets/9b030938-6fa2-4537-afe6-0a05ae18f8fe" />
+> **📌 <img width="1502" height="736" alt="image" src="https://github.com/user-attachments/assets/3341880e-246e-4b3a-b0a9-1a5148a92fdf" />
+
 ** Captura del **correo electrónico recibido desde Amazon SNS** mostrando asunto, detalle de la alarma y hora de llegada.
 >
 > `![Notificación SNS Correo](evidencias/08_sns_correo_recibido.png)`
