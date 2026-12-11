@@ -296,6 +296,7 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
 ** Captura del Dashboard **03 - Costos y Pérdidas** durante el pico máximo de fallas mostrando las pérdidas en CLP.
    >
    > `![Dashboard Costos y Pérdidas](evidencias/12_grafana_costos_perdidas.png)`
+   > Los montos acumulados visualizados en Grafana durante el pico y el cierre de la prueba (CLP 358 M y CLP 718 M respectivamente) son superiores a la pérdida histórica del Post-Mortem (**CLP 154.843.440**) debido a que la simulación se ejecutó en modo acelerado (`--velocidad 12`) con ráfagas intensivas de tráfico sintético de campaña (`+9 req/s`), generando un volumen de transacciones por minuto mayor al de la jornada original. Sin embargo, las fórmulas PromQL aplican estrictamente los parámetros comerciales oficiales del Post-Mortem (CLP 279.720 por agendamiento descartado, CLP 186.480 por oportunidad CRM huérfana y CLP 1.132.200 × 22% de abandono sobre el exceso del 4% en pagos rechazados), y la proyección financiera FinOps oficial (**CLP 481.878/año** frente a **CLP 154.843.440** perdidos) se calcula exclusivamente sobre las cifras reales del incidente INC-2026-1114.
 
 4. **Vista de Ciclo Completo (Antes -> Durante -> Recuperación):**
    > **📌 
@@ -310,6 +311,7 @@ La simulación del incidente se ejecutó el **10 de diciembre de 2026** (velocid
    > <img width="1603" height="558" alt="image" src="https://github.com/user-attachments/assets/066e97d1-2dbc-4cd1-b585-7cc9a0b093de" />
 
    > `![Resumen Ciclo Completo Costos](evidencias/16_grafana_resumen_costos.png)`
+   > *"Los montos en el gráfico de Grafana son más altos que los del Post-Mortem porque la simulación acelerada (`--velocidad 12`) inyecta tráfico sintético mucho más intenso por minuto; no obstante, las fórmulas usan exactamente las valorizaciones unitarias de Gerencia Comercial y toda nuestra evaluación FinOps (**CLP 481.878 al año** contra **CLP 154,8 millones** perdidos) está respaldada con las cifras reales del Post-Mortem."*[cite: 1]
 
 ---
 
