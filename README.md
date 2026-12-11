@@ -8,6 +8,7 @@
   1. *"Análisis de las instrucciones y pauta de corrección de la EFT ADY1103 junto al documento Post-Mortem INC-2026-1114 y el script `simular_incidente.py`."*
   2. *"Edita la infra como código incluyendo instancia EC2 `t3.medium`, Prometheus, `node_exporter`, Grafana, CloudWatch, filtros métricos, alarma SNS y etiquetado global."*
   3. *"Asistencia en la verificación operativa en EC2, prueba dirigida de disparo de alerta SNS, análisis de la bitácora CSV real (`bitacora_incidente.csv`)"*
+  4. *"Ayudar corregir el README de incongruencias basadas en las capturas tomadas."*
 
 ---
 
